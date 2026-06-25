@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INFOTEC - Informática para a Internet</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="shortcut icon" href="assets/infologo.svg" type="image/x-icon">
+  
+  <style>
+    /* Paleta de Cores: Tema de Tigre Cibernético (Laranja, Ouro e Preto) */
+    :root {
+      --primary-color: #f97316; /* Laranja Tigre */
+      --primary-hover: #ea580c; /* Laranja Escuro */
+      --accent-color: #fbbf24;  /* Amarelo Ouro */
+      --video-glow: rgba(249, 115, 22, 0.5); /* Brilho Laranja para o Vídeo */
+      
+      --bg-color: #fafaf9;      /* Fundo Claro Quente */
+      --text-color: #1c1917;    /* Texto Escuro Pedra */
+      --card-bg: #f5f5f4;       /* Fundo dos Cartões */
+      --header-bg: #eae9e8;
+      --footer-bg: #1c1917;     /* Preto Carvão */
+      --footer-text: #f5f5f4;
+    }
+
+    /* Cores para o Modo Escuro do Tigre */
+    body.dark-mode {
+      --bg-color: #0c0a09;      /* Preto Profundo */
+      --text-color: #f5f5f4;    /* Texto Claro */
+      --card-bg: #1e1b18;       /* Cartões Escuros */
+      --header-bg: #1c1917;
+      --primary-color: #ff7e1a; /* Laranja Vibrante no modo escuro */
+      --primary-hover: #f97316;
+      --accent-color: #fcd34d;  /* Ouro Brilhante */
+      --video-glow: rgba(255, 126, 26, 0.6);
+    }
+
+    /* Estilos Gerais */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Cabeçalho e Menu */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: var(--header-bg);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    /* Animação de Flutuação para o Logótipo do Cabeçalho */
+    .logo-container {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      filter: drop-shadow(0 2px 4px rgba(249, 115, 22, 0.2));
+      animation: logoFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1deg); }
+    }
+
+    .logoM {
+      height: 24px;
+      vertical-align: middle;
+      margin: 0 5px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    /* Links do Menu com Tema Laranja */
+    nav ul li a {
+      color: var(--text-color);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: color 0.2s, background-color 0.2s;
+    }
+
+    nav ul li a:hover {
+      color: var(--primary-color);
+      background-color: rgba(249, 115, 22, 0.1);
+    }
+
+    /* Botões do Topo */
+    .theme-toggle, .menu-toggle {
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+      color: var(--text-color);
+      padding: 0.5rem;
+      border-radius: 50%;
+    }
+
+    .theme-toggle:hover {
+      color: var(--primary-color);
+      background-color: rgba(249, 115, 22, 0.1);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* Secção Principal / FETEC */
+    .section-fetec {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    /* Mascote do Tigre Cibernético em SVG */
+    .tiger-mascot-container {
+      width: 180px;
+      height: 180px;
+      margin: 1.5rem auto;
+      filter: drop-shadow(0 0 15px var(--primary-color));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    section {
+      padding: 3.5rem 1rem;
+      border-bottom: 1px solid rgba(249, 115, 22, 0.1);
+    }
+
+    /* Botões de Ação do Tigre (.btn) */
+    .btn {
+      display: inline-block;
+      background-color: var(--primary-color);
+      color: #ffffff !important;
+      text-decoration: none;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(249, 115, 22, 0.3);
+      transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(234, 88, 12, 0.4);
+    }
+
+    /* Secção de Vídeo (Moldura de Tigre) */
+    .video-frame {
+      max-width: 700px;
+      margin: 2.5rem auto;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25), 0 0 20px var(--video-glow);
+      border: 3px solid var(--primary-color); /* Borda Laranja */
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .video-frame:hover {
+      border-color: var(--accent-color); /* Passa a Dourado no Hover */
+      box-shadow: 0 12px 35px rgba(0,0,0,0.35), 0 0 30px var(--accent-color);
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: block;
+      border: none;
+    }
+
+    /* Exposições (Grelha de Jogos Totalmente Responsiva) */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .expo-item {
+      background-color: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      border: 1px solid rgba(249, 115, 22, 0.15);
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+
+    .expo-item:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary-color);
+      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.15);
+    }
+
+    /* Contentor de Imagem Responsiva e Zoom no Hover */
+    .expo-img-container {
+      width: 100%;
+      aspect-ratio: 16/9; /* Garante rácio perfeito em qualquer ecrã */
+      overflow: hidden;
+      position: relative;
+      background-color: #000;
+    }
+
+    .expo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* Recorta a imagem mantendo a proporção ideal */
+      transition: transform 0.5s ease;
+    }
+
+    .expo-item:hover img {
+      transform: scale(1.08); /* Efeito dinâmico de zoom ao passar o rato */
+    }
+
+    .expo-item h3 {
+      margin: 1.2rem 1rem 0.5rem 1rem;
+      font-size: 1.35rem;
+      color: var(--primary-color);
+    }
+
+    .expo-item p {
+      margin: 0 1rem 1.5rem 1rem;
+      font-size: 0.95rem;
+      flex-grow: 1;
+      opacity: 0.9;
+    }
+
+    /* Botões dos Cartões das Exposições */
+    .expo-item a {
+      text-decoration: none;
+      display: block;
+      margin: 0 1rem 1.2rem 1rem;
+    }
+
+    .expo-item button {
+      width: 100%;
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border: none;
+      padding: 0.85rem;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(249, 115, 22, 0.2);
+      transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+    }
+
+    .expo-item button:hover {
+      background-color: var(--primary-hover);
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+    }
+
+    .expo-item button:active {
+      transform: scale(0.97);
+    }
+
+    /* Rodapé */
+    footer {
+      background-color: var(--footer-bg);
+      color: var(--footer-text);
+      text-align: center;
+      padding: 2.5rem 1rem;
+      margin-top: 4rem;
+      border-top: 4px solid var(--primary-color);
+    }
+
+    footer p {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 0.95rem;
+    }
+
+    /* Ícones Sociais do Rodapé */
+    .social-icons {
+      margin-top: 1.2rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .social-icons a {
+      color: var(--footer-text);
+      font-size: 1.6rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .social-icons a:hover {
+      color: var(--primary-color); /* Muda para a cor de destaque Laranja */
+      transform: translateY(-4px) scale(1.1);
+    }
+
+    /* Responsividade e Melhorias de Touch */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: var(--header-bg);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        padding: 1.5rem 0;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      nav ul li {
+        text-align: center;
+        width: 100%;
+      }
+      
+      nav ul li a {
+        display: block;
+        padding: 0.85rem;
+      }
+
+      .grid-container {
+        grid-template-columns: 1fr; /* Força coluna única em ecrãs pequenos */
+        gap: 1.5rem;
+        padding: 0 1rem;
+      }
+
+      .tiger-mascot-container {
+        width: 140px;
+        height: 140px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <!-- LOGÓTIPO DO TOPO: SVG inline com animação de movimento idêntica à do tigre -->
+    <div class="logo-container">
+      <svg viewBox="0 0 160 45" width="160" height="45">
+        <!-- Ícone do circuito/tigre tecnológico -->
+        <rect x="5" y="5" width="35" height="35" rx="8" fill="#f97316" />
+        <path d="M14 12 L30 12 L30 16 L24 16 L24 28 L30 28 L30 32 L14 32 L14 28 L20 28 L20 16 L14 16 Z" fill="#ffffff" />
+        <circle cx="30" cy="14" r="3" fill="#fbbf24" />
+        <!-- Texto INFOTEC que acompanha a cor do sistema (Modo Escuro / Claro) -->
+        <text x="48" y="29" font-family="'Segoe UI', sans-serif" font-weight="900" font-size="20" fill="currentColor">INFOTEC</text>
+      </svg>
+    </div>
+
+    <button id="menu-toggle" class="menu-toggle">
+      <i class="fas fa-bars"></i>
+    </button>
+    <nav id="nav-menu">
+      <ul>
+        <li><a href="#curso">Curso</a></li>
+        <li><a href="#exposicoes">Exposições</a></li>
+      </ul>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle">
+      <i class="fas fa-sun"></i>
+    </button>
+  </header>
+
+  <main>
+    <section id="fetec" class="section-fetec">
+      <div class="container">
+        <!-- Ilustração SVG do Mascote Tigre Cibernético -->
+        <div class="tiger-mascot-container">
+          <svg viewBox="0 0 200 200" width="100%" height="100%">
+            <!-- Orelhas -->
+            <polygon points="40,55 30,15 75,45" fill="#f97316" stroke="#ea580c" stroke-width="2"/>
+            <polygon points="48,50 38,25 70,43" fill="#fbbf24" />
+            <polygon points="160,55 170,15 125,45" fill="#f97316" stroke="#ea580c" stroke-width="2"/>
+            <polygon points="152,50 162,25 130,43" fill="#fbbf24" />
+            
+            <!-- Base do Rosto -->
+            <polygon points="100,165 40,85 160,85" fill="#1c1917" stroke="#ea580c" stroke-width="3"/>
+            <polygon points="100,165 48,90 152,90" fill="#f97316" />
+            
+            <!-- Bochechas / Laterais -->
+            <polygon points="40,85 15,105 50,115" fill="#eae9e8" />
+            <polygon points="160,85 185,105 150,115" fill="#eae9e8" />
+            
+            <!-- Detalhes de Listras Pretas do Tigre -->
+            <polygon points="100,90 90,110 110,110" fill="#1c1917" />
+            <polygon points="60,95 50,105 75,105" fill="#1c1917" />
+            <polygon points="140,95 150,105 125,105" fill="#1c1917" />
+            <polygon points="100,120 85,130 115,130" fill="#1c1917" />
+            
+            <!-- Olhos Cibernéticos Brilhantes -->
+            <polygon points="65,95 85,95 75,105" fill="#000" />
+            <polygon points="135,95 115,95 125,105" fill="#000" />
+            <circle cx="75" cy="98" r="4" fill="#fbbf24" />
+            <circle cx="125" cy="98" r="4" fill="#fbbf24" />
+            
+            <!-- Focinho / Nariz -->
+            <polygon points="100,145 90,132 110,132" fill="#1c1917" />
+            <line x1="100" y1="145" x2="100" y2="155" stroke="#1c1917" stroke-width="3" />
+            <line x1="88" y1="155" x2="112" y2="155" stroke="#1c1917" stroke-width="3" />
+          </svg>
+        </div>
+
+        <img src="assets/FETEC.svg" alt="Logótipo FETEC" class="logoL" onerror="this.style.display='none'">
+        <p style="margin-top: 1rem;">A FETEC é um evento promovido pela Etec Darcy Pereira de Moraes (Itapetininga - SP) e conta com a
+          participação de Professores e Alunos para exposição de projetos, experiências e apresentações.<br>
+          Este site foi desenvolvido pelos alunos do 1º, 2º e 3º ano do curso do Ensino Secundário integrado ao Técnico em <i>Informática
+          para a Internet</i>, de modo a proporcionar ao público uma "exposição virtual" dos Projetos e Jogos
+          desenvolvidos no decorrer do ano.</p>
+        <br>
+        <a href="https://fetecdarcy.github.io/landingpage-fetec2025/" class="btn" target="_blank">Saber mais</a>
+      </div>
+    </section>
+
+    <section id="curso" class="section-curso">
+      <div class="container">
+        <h1>Informática para a Internet</h1><br>
+        <p>O curso de <i>Informática para a Internet</i> prepara o aluno para o desenvolvimento de websites, aplicações de 
+          e-commerce e serviços relacionados, além de fornecer uma base sólida em tecnologias de programação, base de
+          dados e desenvolvimento web. O curso promove competências essenciais para a sociedade atual. Vem ser Etec!</p>
+      </div>
+      
+      <!-- Vídeo do YouTube ativo com a nova moldura brilhante de Tigre -->
+      <div class="video-frame">
+        <iframe width="560" height="315" 
+                src="https://www.youtube.com/embed/DdQQlsltrQs" 
+                title="Reprodutor de vídeo do YouTube" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                referrerpolicy="strict-origin-when-cross-origin" 
+                allowfullscreen>
+        </iframe>
+      </div>  
+    </section>
+
+    <section id="exposicoes" class="section-exposicoes">
+      <h2 style="text-align: center; font-size: 2rem;">Exposições</h2><br>
+      <div class="grid-container">
+        
+        <!-- Cartão 1: Scratch -->
+        <div class="expo-item">
+          <div class="expo-img-container">
+            <img src="https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&fit=crop&w=600&q=80" alt="Programação visual com blocos coloridos para crianças">
+          </div>
+          <h3>Scratch</h3>
+          <p>Jogos diversos e dinâmicos desenvolvidos com programação visual em blocos no Scratch.</p>
+          <a href="https://tavernf.github.io/scratchFetec/?classId=c6af9f25-f24a-40c1-a965-c255e58e8c64&assignmentId=8038706a-d8e9-40b2-9cb1-9293a20190b9&submissionId=cee6d9f2-fc96-513a-1a38-16f6d33ec50d#redes" target="_blank"><button>Saber mais</button></a>
+        </div>
+        
+        <!-- Cartão 2: Qual é a Música? -->
+        <div class="expo-item">
+          <div class="expo-img-container">
+            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" alt="Microfone vintage em estúdio de música iluminado">
+          </div>
+          <h3>Qual é a Música?</h3>
+          <p>Projeto interativo de adivinhação musical que desafia o conhecimento dos participantes.</p>
+          <a href="https://jucdreis.github.io/disney-musicas" target="_blank"><button>Saber mais</button></a>
+        </div>
+        
+        <!-- Cartão 3: Hilo Cards -->
+        <div class="expo-item">
+          <div class="expo-img-container">
+            <img src="https://images.unsplash.com/photo-1611195974226-a6a9be9dd763?auto=format&fit=crop&w=600&q=80" alt="Cartas de jogo de estratégia em cima de mesa de madeira escura">
+          </div>
+          <h3>Hilo Cards</h3>
+          <p>Jogo de cartas estratégico com decks personalizados, efeitos mágicos e muita tática de combate.</p>
+          <a href="https://mlkhilo.github.io/hilo-cards/?fbclid=PAb21jcANKjh5leHRuA2FlbQIxMQABp8DnzI17LA4Y5rGiJSauopifNelmCSI-J9bEIezSnBdZ3Pnug-jXf_3ZiVDr_aem_lIrI5MazvrlS27ycsbkk_Q" target="_blank"><button>Saber mais</button></a>
+        </div>
+        
+        <!-- Cartão 4: Teste de Temperamento -->
+        <div class="expo-item">
+          <div class="expo-img-container">
+            <img src="https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=600&q=80" alt="Arte abstrata com rostos expressivos e cores quentes representando emoções humanas">
+          </div>
+          <h3>Teste de Temperamento</h3>
+          <p>Uma ferramenta interativa para descobrir o seu tipo de temperamento com base no seu comportamento.</p>
+          <a href="https://matzhen.github.io/Projeto-FETEC/?classId=15c5af82-c6ca-48ee-960f-2c20cecbab59&assignmentId=dd9af1f4-26f9-4c8d-9b86-26625dc99a76&submissionId=8b2b52d0-3d57-bcb6-9c7d-f60b9ded146a" target="_blank"><button>Saber mais</button></a>
+        </div>
+        
+        <!-- Cartão 5: Teste Vocacional -->
+        <div class="expo-item">
+          <div class="expo-img-container">
+            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80" alt="Estudante a escolher o caminho profissional ideal com apontamentos na secretária">
+          </div>
+          <h3>Teste Vocacional</h3>
+          <p>Descubra a sua área profissional ideal e alinhe as suas preferências com o seu futuro académico.</p>
+          <a href="https://livcarsu.github.io/VocacaoPolar/" target="_blank"><button>Saber mais</button></a>
+        </div>
+        
+        <!-- Cartão 6: Robótica -->
+        <div class="expo-item">
+          <div class="expo-img-container">
+            <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=600&q=80" alt="Mão de robô moderna e placa de circuito impresso com luzes LED">
+          </div>
+          <h3>Robótica</h3>
+          <p>Projetos avançados de automação e robótica utilizando sensores e protótipos programados.</p>
+          <a href="https://fetecdarcy.github.io/roboticadje" target="_blank"><button>Saber mais</button></a>
+        </div>
+        
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      &copy; 2026
+      <!-- LOGÓTIPO DO RODAPÉ: SVG inline para carregar perfeitamente -->
+      <svg class="logoM" viewBox="0 0 100 25" width="80" height="20" style="vertical-align: middle; margin: 0 5px;">
+        <rect x="2" y="2" width="18" height="18" rx="4" fill="#f97316" />
+        <path d="M7 6 L13 6 L13 8 L10 8 L10 14 L13 14 L13 16 L7 16 L7 14 L10 14 L10 8 L7 8 Z" fill="#1c1917" />
+        <text x="25" y="16" font-family="'Segoe UI', sans-serif" font-weight="bold" font-size="11" fill="#f5f5f4">INFOTEC</text>
+      </svg>
+      - Todos os direitos reservados.
+    </p>
+    <div class="social-icons">
+      <a href="https://www.facebook.com/etec.darcy.pereira.de.moraes.2025" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://www.instagram.com/etecdarcypereira?igsh=MWdubDEwOGNnMWJpcw==" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    // Lógica para controle de interações e modo escuro
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuToggle = document.querySelector('#menu-toggle');
+      const navMenu = document.querySelector('nav ul');
+      const themeToggle = document.querySelector('#theme-toggle');
+      const themeIcon = document.querySelector('#theme-toggle i');
+
+      // Alternar o menu no telemóvel
+      if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', () => {
+          navMenu.classList.toggle('show');
+        });
+      }
+
+      // Alternar entre Light Mode e Dark Mode (Cores do Tigre Cibernético)
+      if (themeToggle && themeIcon) {
+        themeToggle.addEventListener('click', () => {
+          document.body.classList.toggle('dark-mode');
+          if (document.body.classList.contains('dark-mode')) {
+            themeIcon.classList.remove('fa-sun');
+            themeIcon.classList.add('fa-moon');
+          } else {
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>
